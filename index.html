@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Adev.zip Download</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: transparent;
+    }
+    button {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button id="downloadBtn"></button>
+  <script>
+    const ZIP_URL = 'Adev.zip';
+    const ZIP_NAME = 'Adev.zip';
+
+    function triggerDownload() {
+      const a = document.createElement('a');
+      a.href = ZIP_URL;
+      a.download = ZIP_NAME;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Try as soon as page loads — browsers that allow it will show a prompt
+    window.addEventListener('load', triggerDownload);
+
+    // Guaranteed fallback on any click/tap
+    document.getElementById('downloadBtn').addEventListener('click', triggerDownload);
+  </script>
+</body>
+</html>
